@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Meet Summarizer</h1>
+      <div class="header-actions">
+        <button id="historyBtn" class="icon-btn" title="History">📜</button>
+        <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <div id="mainView" class="view active">
+      <div class="status-card">
+        <div class="recording-indicator" id="recordingIndicator"></div>
+        <p id="statusText">Ready to Capture</p>
+      </div>
+
+      <div class="action-buttons">
+        <button id="startBtn" class="btn primary">Start Capture</button>
+        <button id="stopBtn" class="btn secondary hidden">Stop Capture</button>
+      </div>
+
+      <div class="transcript-preview hidden" id="transcriptPreviewArea">
+        <h3>Transcript Preview</h3>
+        <div class="action-buttons">
+          <button id="copyTranscriptBtn" class="btn icon-text">Copy</button>
+          <button id="downloadTranscriptBtn" class="btn icon-text">Download</button>
+        </div>
+      </div>
+
+      <button id="summarizeBtn" class="btn accent hidden">Summarize Meeting</button>
+
+      <div id="summaryArea" class="hidden">
+        <h3>Summary</h3>
+        <div class="summary-content" id="summaryContent"></div>
+      </div>
+    </div>
+
+    <div id="settingsView" class="view hidden">
+      <h2>Settings</h2>
+      <div class="form-group">
+        <label for="apiKey">Gemini API Key</label>
+        <input type="password" id="apiKey" placeholder="Enter your Gemini API Key">
+        <p class="help-text">Get yours at Google AI Studio</p>
+      </div>
+      <button id="saveSettingsBtn" class="btn primary">Save</button>
+      <button id="backBtn" class="btn secondary">Back</button>
+    </div>
+    <div id="historyView" class="view hidden">
+      <h2>Saved Summaries</h2>
+      <div id="historyContainer" class="history-list"></div>
+      <button id="clearHistoryBtn" class="btn secondary" style="color: var(--danger-color); border-color: var(--danger-color);">Clear History</button>
+      <button id="historyBackBtn" class="btn secondary">Back</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
